@@ -1,0 +1,71 @@
+@page
+@model SystemHotelRazorPages.Pages.Clients.IndexModel
+@{
+    ViewData["Title"] = "Клієнти";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-people text-primary"></i> Клієнти</h2>
+    <a asp-page="Create" class="btn btn-primary"><i class="bi bi-person-plus"></i> Додати клієнта</a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Search -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <input name="search" value="@Model.Search" class="form-control" placeholder="Пошук за ім'ям, email, телефоном..." />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-outline-primary w-100"><i class="bi bi-search"></i></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Ім'я</th>
+                    <th>Email</th>
+                    <th>Телефон</th>
+                    <th>Паспорт</th>
+                    <th>Броні</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var client in Model.Clients)
+                {
+                    <tr>
+                        <td class="text-muted">#@client.Id</td>
+                        <td><strong>@client.FirstName @client.LastName</strong></td>
+                        <td>@client.Email</td>
+                        <td>@client.Phone</td>
+                        <td><code>@client.PassportNumber</code></td>
+                        <td><span class="badge bg-info">@client.Bookings.Count</span></td>
+                        <td>
+                            <a asp-page="Edit" asp-route-id="@client.Id" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil"></i></a>
+                            <a asp-page="Delete" asp-route-id="@client.Id" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (!Model.Clients.Any())
+        {
+            <p class="text-center text-muted py-4">Клієнтів не знайдено</p>
+        }
+    </div>
+</div>

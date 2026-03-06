@@ -1,0 +1,56 @@
+@page
+@model SystemHotelRazorPages.Pages.Staff.IndexModel
+@{
+    ViewData["Title"] = "Персонал";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-person-badge text-primary"></i> Персонал</h2>
+    <a asp-page="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Додати співробітника</a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-3">
+    @foreach (var staff in Model.StaffList)
+    {
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                             style="width:48px;height:48px;font-size:1.2rem">
+                            @staff.FirstName[0]@staff.LastName[0]
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">@staff.FirstName @staff.LastName</h6>
+                            <span class="badge bg-secondary">@staff.Position</span>
+                        </div>
+                        @if (!staff.IsActive)
+                        {
+                            <span class="badge bg-danger ms-auto">Неактивний</span>
+                        }
+                    </div>
+                    <p class="text-muted mb-1"><i class="bi bi-envelope"></i> @staff.Email</p>
+                    <p class="text-muted mb-1"><i class="bi bi-telephone"></i> @staff.Phone</p>
+                    <p class="text-muted mb-1"><i class="bi bi-calendar3"></i> З @staff.HireDate.ToString("dd.MM.yyyy")</p>
+                    <p class="mb-0"><strong>Зарплата:</strong> @staff.Salary.ToString() грн</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 d-flex gap-2 pb-3">
+                    <a asp-page="Edit" asp-route-id="@staff.Id" class="btn btn-outline-primary btn-sm flex-fill">
+                        <i class="bi bi-pencil"></i> Редагувати
+                    </a>
+                    <a asp-page="Delete" asp-route-id="@staff.Id" class="btn btn-outline-danger btn-sm flex-fill">
+                        <i class="bi bi-trash"></i> Видалити
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

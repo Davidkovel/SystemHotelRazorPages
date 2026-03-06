@@ -1,0 +1,78 @@
+@page
+@using SystemHotelRazorPages.Models
+@model SystemHotelRazorPages.Pages.Rooms.IndexModel
+@{
+    ViewData["Title"] = "Номери";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-door-open text-primary"></i> Номери готелю</h2>
+    <a asp-page="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Додати номер</a>
+</div>
+
+<!-- Filters -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Тип</label>
+                <select name="type" class="form-select" asp-items="Model.RoomTypeOptions">
+                    <option value="">Всі типи</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Статус</label>
+                <select name="status" class="form-select" asp-items="Model.RoomStatusOptions">
+                    <option value="">Всі статуси</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-outline-primary w-100">
+                    <i class="bi bi-search"></i> Фільтр
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3">
+    @foreach (var room in Model.Rooms)
+    {
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header d-flex justify-content-between align-items-center
+                    @(room.Status == RoomStatus.Available ? "bg-success text-white" :
+                      room.Status == RoomStatus.Occupied ? "bg-danger text-white" :
+                      room.Status == RoomStatus.Maintenance ? "bg-warning" : "bg-info text-white")">
+                    <span class="fw-bold fs-5">Кімната @room.RoomNumber</span>
+                    <span class="badge bg-white text-dark">@room.Type</span>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-2"><i class="bi bi-layers"></i> Поверх @room.Floor | <i class="bi bi-people"></i> До @room.Capacity осіб</p>
+                    <p class="mb-2">@room.Description</p>
+                    <div class="d-flex gap-2 mb-2">
+                        @if (room.HasBalcony) { <span class="badge bg-light text-dark"><i class="bi bi-wind"></i> Балкон</span> }
+                        @if (room.HasSeaView) { <span class="badge bg-light text-dark"><i class="bi bi-water"></i> Вид на море</span> }
+                    </div>
+                    <p class="fw-bold text-primary fs-5 mb-0">@room.PricePerNight.ToString() грн / ніч</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 d-flex gap-2 pb-3">
+                    <a asp-page="Edit" asp-route-id="@room.Id" class="btn btn-outline-primary btn-sm flex-fill">
+                        <i class="bi bi-pencil"></i> Редагувати
+                    </a>
+                    <a asp-page="Delete" asp-route-id="@room.Id" class="btn btn-outline-danger btn-sm flex-fill">
+                        <i class="bi bi-trash"></i> Видалити
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Rooms.Any())
+{
+    <div class="text-center py-5 text-muted">
+        <i class="bi bi-door-closed display-1"></i>
+        <p class="mt-3">Номерів не знайдено</p>
+    </div>
+}

@@ -1,0 +1,54 @@
+@page
+@model SystemHotelRazorPages.Pages.Clients.CreateModel
+@{
+    ViewData["Title"] = "Новий клієнт";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-person-plus"></i> Додати клієнта</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Client.FirstName" class="form-label fw-semibold">Ім'я *</label>
+                            <input asp-for="Client.FirstName" class="form-control" />
+                            <span asp-validation-for="Client.FirstName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Client.LastName" class="form-label fw-semibold">Прізвище *</label>
+                            <input asp-for="Client.LastName" class="form-control" />
+                            <span asp-validation-for="Client.LastName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Client.Email" class="form-label fw-semibold">Email *</label>
+                            <input asp-for="Client.Email" class="form-control" type="email" />
+                            <span asp-validation-for="Client.Email" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Client.Phone" class="form-label fw-semibold">Телефон *</label>
+                            <input asp-for="Client.Phone" class="form-control" placeholder="+380..." />
+                            <span asp-validation-for="Client.Phone" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Client.PassportNumber" class="form-label fw-semibold">Номер паспорту</label>
+                            <input asp-for="Client.PassportNumber" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Client.DateOfBirth" class="form-label fw-semibold">Дата народження</label>
+                            <input asp-for="Client.DateOfBirth" class="form-control" type="date" />
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Зберегти</button>
+                        <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

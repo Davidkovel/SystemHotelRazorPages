@@ -1,0 +1,71 @@
+@page
+@using SystemHotelRazorPages.Models
+@model SystemHotelRazorPages.Pages.Bookings.CreateModel
+@{
+    ViewData["Title"] = "Нове бронювання";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-calendar-plus"></i> Нове бронювання</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Booking.ClientId" class="form-label fw-semibold">Клієнт *</label>
+                            <select asp-for="Booking.ClientId" class="form-select" asp-items="Model.ClientOptions">
+                                <option value="">-- Оберіть клієнта --</option>
+                            </select>
+                            <span asp-validation-for="Booking.ClientId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Booking.RoomId" class="form-label fw-semibold">Кімната *</label>
+                            <select asp-for="Booking.RoomId" class="form-select" asp-items="Model.RoomOptions">
+                                <option value="">-- Оберіть кімнату --</option>
+                            </select>
+                            <span asp-validation-for="Booking.RoomId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Booking.CheckInDate" class="form-label fw-semibold">Дата заїзду *</label>
+                            <input asp-for="Booking.CheckInDate" class="form-control" type="date" />
+                            <span asp-validation-for="Booking.CheckInDate" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Booking.CheckOutDate" class="form-label fw-semibold">Дата виїзду *</label>
+                            <input asp-for="Booking.CheckOutDate" class="form-control" type="date" />
+                            <span asp-validation-for="Booking.CheckOutDate" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Booking.NumberOfGuests" class="form-label fw-semibold">Кількість гостей *</label>
+                            <input asp-for="Booking.NumberOfGuests" class="form-control" type="number" min="1" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Booking.Status" class="form-label fw-semibold">Статус</label>
+                            <select asp-for="Booking.Status" class="form-select" asp-items="Html.GetEnumSelectList<BookingStatus>()"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Booking.PaymentStatus" class="form-label fw-semibold">Статус оплати</label>
+                            <select asp-for="Booking.PaymentStatus" class="form-select" asp-items="Html.GetEnumSelectList<PaymentStatus>()"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Booking.TotalAmount" class="form-label fw-semibold">Сума (грн)</label>
+                            <input asp-for="Booking.TotalAmount" class="form-control" type="number" step="0.01" />
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Booking.SpecialRequests" class="form-label fw-semibold">Особливі побажання</label>
+                            <textarea asp-for="Booking.SpecialRequests" class="form-control" rows="3" placeholder="Наприклад: ранній заїзд, алергія на пух..."></textarea>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Зберегти</button>
+                        <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

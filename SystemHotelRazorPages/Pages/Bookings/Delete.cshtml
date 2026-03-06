@@ -1,0 +1,34 @@
+@page "{id:int}"
+@model SystemHotelRazorPages.Pages.Bookings.DeleteModel
+@{ ViewData["Title"] = "Видалити бронювання"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-calendar-x"></i> Видалити бронювання #@Model.Booking.Id?</h4>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row">
+                    <dt class="col-sm-5">Клієнт:</dt>
+                    <dd class="col-sm-7">@Model.Booking.Client?.FirstName @Model.Booking.Client?.LastName</dd>
+                    <dt class="col-sm-5">Кімната:</dt>
+                    <dd class="col-sm-7">@Model.Booking.Room?.RoomNumber</dd>
+                    <dt class="col-sm-5">Заїзд:</dt>
+                    <dd class="col-sm-7">@Model.Booking.CheckInDate.ToString("dd.MM.yyyy")</dd>
+                    <dt class="col-sm-5">Виїзд:</dt>
+                    <dd class="col-sm-7">@Model.Booking.CheckOutDate.ToString("dd.MM.yyyy")</dd>
+                    <dt class="col-sm-5">Сума:</dt>
+                    <dd class="col-sm-7">@Model.Booking.TotalAmount.ToString() грн</dd>
+                </dl>
+                <form method="post">
+                    <input type="hidden" asp-for="Booking.Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Видалити</button>
+                        <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,121 @@
+﻿@page
+@using SystemHotelRazorPages.Models
+@model IndexModel
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-5 fw-bold text-primary"><i class="bi bi-building"></i> Grand Hotel</h1>
+        <p class="lead text-muted">Система управління готелем</p>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 text-center">
+            <div class="card-body py-4">
+                <div class="display-4 text-primary mb-2"><i class="bi bi-door-open"></i></div>
+                <h2 class="fw-bold">@Model.TotalRooms</h2>
+                <p class="text-muted mb-0">Всього номерів</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+                <a asp-page="/Rooms/Index" class="btn btn-outline-primary btn-sm">Переглянути</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 text-center">
+            <div class="card-body py-4">
+                <div class="display-4 text-success mb-2"><i class="bi bi-check-circle"></i></div>
+                <h2 class="fw-bold">@Model.AvailableRooms</h2>
+                <p class="text-muted mb-0">Вільних номерів</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+                <a asp-page="/Rooms/Index" class="btn btn-outline-success btn-sm">Переглянути</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 text-center">
+            <div class="card-body py-4">
+                <div class="display-4 text-warning mb-2"><i class="bi bi-calendar-check"></i></div>
+                <h2 class="fw-bold">@Model.ActiveBookings</h2>
+                <p class="text-muted mb-0">Активних броней</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+                <a asp-page="/Bookings/Index" class="btn btn-outline-warning btn-sm">Переглянути</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 text-center">
+            <div class="card-body py-4">
+                <div class="display-4 text-info mb-2"><i class="bi bi-people"></i></div>
+                <h2 class="fw-bold">@Model.TotalClients</h2>
+                <p class="text-muted mb-0">Клієнтів</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+                <a asp-page="/Clients/Index" class="btn btn-outline-info btn-sm">Переглянути</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 pt-4">
+                <h5 class="fw-bold"><i class="bi bi-clock-history text-primary"></i> Останні бронювання</h5>
+            </div>
+            <div class="card-body p-0">
+                @if (Model.RecentBookings.Any())
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var b in Model.RecentBookings)
+                        {
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>@b.Client.FirstName @b.Client.LastName</strong>
+                                        <br /><small class="text-muted">Кімната @b.Room.RoomNumber | @b.CheckInDate.ToString("dd.MM") – @b.CheckOutDate.ToString("dd.MM.yyyy")</small>
+                                    </div>
+                                    <span class="badge @(b.Status == BookingStatus.Confirmed ? "bg-success" : b.Status == BookingStatus.CheckedIn ? "bg-primary" : "bg-secondary")">
+                                        @b.Status
+                                    </span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted p-4">Немає активних бронювань</p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 pt-4">
+                <h5 class="fw-bold"><i class="bi bi-lightning text-warning"></i> Швидкі дії</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-page="/Bookings/Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Нове бронювання
+                    </a>
+                    <a asp-page="/Clients/Create" class="btn btn-outline-primary">
+                        <i class="bi bi-person-plus"></i> Додати клієнта
+                    </a>
+                    <a asp-page="/Rooms/Create" class="btn btn-outline-secondary">
+                        <i class="bi bi-door-open"></i> Додати номер
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

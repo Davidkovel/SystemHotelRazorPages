@@ -1,0 +1,31 @@
+@page "{id:int}"
+@model SystemHotelRazorPages.Pages.Clients.DeleteModel
+@{ ViewData["Title"] = "Видалити клієнта"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-person-x"></i> Видалити клієнта?</h4>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row">
+                    <dt class="col-sm-4">Ім'я:</dt>
+                    <dd class="col-sm-8">@Model.Client.FirstName @Model.Client.LastName</dd>
+                    <dt class="col-sm-4">Email:</dt>
+                    <dd class="col-sm-8">@Model.Client.Email</dd>
+                    <dt class="col-sm-4">Телефон:</dt>
+                    <dd class="col-sm-8">@Model.Client.Phone</dd>
+                </dl>
+                <div class="alert alert-warning"><i class="bi bi-info-circle"></i> Всі бронювання клієнта будуть збережені.</div>
+                <form method="post">
+                    <input type="hidden" asp-for="Client.Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Видалити</button>
+                        <a asp-page="Index" class="btn btn-outline-secondary">Скасувати</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

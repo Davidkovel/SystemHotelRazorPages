@@ -15,13 +15,13 @@ public class CreateModel : PageModel
     [BindProperty]
     public Booking Booking { get; set; } = new()
     {
-        CheckInDate = DateTime.Today,
-        CheckOutDate = DateTime.Today.AddDays(1),
+        CheckInDate    = DateTime.UtcNow.Date,
+        CheckOutDate   = DateTime.UtcNow.Date.AddDays(1),
         NumberOfGuests = 1
     };
 
     public SelectList ClientOptions { get; set; } = null!;
-    public SelectList RoomOptions { get; set; } = null!;
+    public SelectList RoomOptions   { get; set; } = null!;
 
     public async Task OnGetAsync()
     {
@@ -30,25 +30,55 @@ public class CreateModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
+        ModelState.Remove("Booking.Client");
+        ModelState.Remove("Booking.Room");
+        ModelState.Remove("Booking.BookingServices");
+
         if (!ModelState.IsValid)
         {
             await PopulateSelectListsAsync();
             return Page();
         }
 
+        Booking.CheckInDate  = DateTime.SpecifyKind(Booking.CheckInDate,  DateTimeKind.Utc);
+        Booking.CheckOutDate = DateTime.SpecifyKind(Booking.CheckOutDate, DateTimeKind.Utc);
+        Booking.CreatedAt    = DateTime.UtcNow;
+
+        if (Booking.TotalAmount == 0)
+        {
+            var room = await _context.Rooms.FindAsync(Booking.RoomId);
+            if (room != null)
+            {
+                var nights = (Booking.CheckOutDate - Booking.CheckInDate).Days;
+                Booking.TotalAmount = room.PricePerNight * (nights > 0 ? nights : 1);
+            }
+        }
+
         _context.Bookings.Add(Booking);
         await _context.SaveChangesAsync();
-        TempData["Success"] = $"Бронювання #{ Booking.Id} успішно створено!";
+
+        TempData["Success"] = $"Бронювання #{Booking.Id} успішно створено!";
         return RedirectToPage("Index");
     }
 
     private async Task PopulateSelectListsAsync()
     {
-        var clients = await _context.Clients.OrderBy(c => c.LastName).ToListAsync();
-        ClientOptions = new SelectList(clients.Select(c => new { c.Id, Name = $"{c.FirstName} {c.LastName}" }), "Id", "Name");
+        var clients = await _context.Clients
+            .OrderBy(c => c.LastName)
+            .ToListAsync();
 
-        var rooms = await _context.Rooms.Where(r => r.Status == RoomStatus.Available).OrderBy(r => r.RoomNumber).ToListAsync();
-        RoomOptions = new SelectList(rooms.Select(r => new { r.Id, Name = $"{r.RoomNumber} – {r.Type} – {r.PricePerNight:C}/ніч" }), "Id", "Name");
+        ClientOptions = new SelectList(
+            clients.Select(c => new { c.Id, Name = $"{c.FirstName} {c.LastName}" }),
+            "Id", "Name");
+
+        var rooms = await _context.Rooms
+            .Where(r => r.Status == RoomStatus.Available)
+            .OrderBy(r => r.RoomNumber)
+            .ToListAsync();
+
+        RoomOptions = new SelectList(
+            rooms.Select(r => new { r.Id, Name = $"{r.RoomNumber} – {r.Type} – {r.PricePerNight:C}/ніч" }),
+            "Id", "Name");
     }
 }
 

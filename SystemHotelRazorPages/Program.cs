@@ -3,7 +3,10 @@ using SystemHotelRazorPages.Data;
 
 
 using System.Globalization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
+using SystemHotelRazorPages.Middleware;
+using SystemHotelRazorPages.Models;
 
 var culture = new CultureInfo("uk-UA");
 
@@ -25,6 +28,26 @@ builder.Services.AddRazorPages();
 builder.Services.AddDbContext<HotelDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Auth/Login";
+});
+
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+
+
+
+builder.Services.AddIdentity<AppUser, IdentityRole>()
+    .AddEntityFrameworkStores<HotelDbContext>()
+    .AddDefaultTokenProviders();
 //builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 var app = builder.Build();
@@ -43,10 +66,13 @@ else
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
-app.UseAuthorization();
 app.MapRazorPages();
+app.UseSession();
 
 app.UseRequestLocalization(localizationOptions);
+
+app.UseMiddleware<AuthMiddleware>();
+app.UseMiddleware<RoleMiddleware>();
 
 // Auto-migrate on start (dev only)
 using (var scope = app.Services.CreateScope())

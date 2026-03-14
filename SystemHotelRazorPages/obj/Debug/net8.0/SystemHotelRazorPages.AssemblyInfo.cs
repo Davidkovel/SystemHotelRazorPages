@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SystemHotelRazorPages")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0527df380073516f993b80af3343c05a98c1cedc")]
 [assembly: System.Reflection.AssemblyProductAttribute("SystemHotelRazorPages")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SystemHotelRazorPages")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
